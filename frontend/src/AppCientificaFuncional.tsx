@@ -433,9 +433,9 @@ const AppCientificaFuncional: React.FC = () => {
       <Box sx={{ flexGrow: 1, minHeight: '100vh', bgcolor: 'background.default' }}>
         <AppBar position="static" color="primary" sx={{ boxShadow: 3 }}>
           <Toolbar>
-            <Science sx={{ mr: 2, fontSize: 30 }} />
+            <Box component="img" src="/icon.svg" alt="" sx={{ mr: 2, width: 36, height: 36, borderRadius: 1.5, outline: "2px solid rgba(255,255,255,.4)" }} />
             <Typography variant="h6" component="div" sx={{ flexGrow: 1, fontWeight: 'bold' }}>
-              🚀 DataScience Pro - Revolução Científica Mundial
+              DataScience Pro
             </Typography>
             <Chip 
               label="V3.0 FUNCIONAL" 
