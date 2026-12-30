@@ -13,7 +13,7 @@ import { pCorrelacao } from "@/lib/motor/testes";
 import { pivo, type Conta } from "@/lib/motor/limpar";
 import { agrupar } from "@/lib/motor/series";
 import { paraCsv } from "@/lib/motor/ler";
-import { col, numericas, nums, type Base } from "@/lib/motor/tipos";
+import { col, ehCodigo, numericas, nums, type Base } from "@/lib/motor/tipos";
 import { f, pct, plural, pv } from "@/lib/fmt";
 const CONTAS: [Conta, string][] = [["soma", "soma"], ["media", "média"], ["mediana", "mediana"], ["contar", "contagem de linhas"], ["min", "menor"], ["max", "maior"], ["distintos", "valores diferentes"]];
 export function caixa(a: number[], nome: string) { const o = ordena(a), q1 = quantil(o, 0.25), q3 = quantil(o, 0.75), i = q3 - q1, d = o.filter((x) => x >= q1 - 1.5 * i && x <= q3 + 1.5 * i); return { nome, n: o.length, min: d[0], max: d[d.length - 1], q1, q3, med: quantil(o, 0.5), media: o.reduce((s, x) => s + x, 0) / o.length, fora: o.filter((x) => x < d[0] || x > d[d.length - 1]) }; }
@@ -44,7 +44,7 @@ export function Graficos() {
 }
 export function categoriaBoa(b: Base) { return b.colunas.find((c) => { if (c.tipo !== "texto") return false; const k = new Set(c.v).size; return k > 1 && k <= 12; })?.nome; }
 export function Correlacao() {
-  const b = useDados().base!, qs = useSearchParams(), N = useMemo(() => numericas(b).filter((c) => new Set(c.v).size > 1).slice(0, 25), [b]), [m, setM] = useState("pearson"), [s, setS] = useState<[string, string]>([qs.get("a") ?? "", qs.get("b") ?? ""]);
+  const b = useDados().base!, qs = useSearchParams(), N = useMemo(() => numericas(b).filter((c) => new Set(c.v).size > 1 && !ehCodigo(c)).slice(0, 25), [b]), [m, setM] = useState("pearson"), [s, setS] = useState<[string, string]>([qs.get("a") ?? "", qs.get("b") ?? ""]);
   const M = useMemo(() => N.map((x, i) => N.map((y, j) => { if (i === j) return 1; const [p, q] = pares(x, y); return m === "pearson" ? pearson(p, q) : spearman(p, q); })), [N, m]);
   if (N.length < 2) return <><Titulo frase="Todas as colunas de número contra todas.">Correlação</Titulo><Falta>É preciso ter pelo menos duas colunas de número.</Falta></>;
   let i = N.findIndex((c) => c.nome === s[0]), j = N.findIndex((c) => c.nome === s[1]); if (i < 0 || j < 0 || i === j) { let g = -1; M.forEach((l, p) => l.forEach((x, q) => { if (p < q && Math.abs(x) > g) { g = Math.abs(x); i = p; j = q; } })); if (i < 0 || j < 0 || i === j) { i = 0; j = 1; } }

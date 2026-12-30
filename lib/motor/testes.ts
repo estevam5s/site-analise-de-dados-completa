@@ -6,7 +6,7 @@ const faixa = (v: number, c: number[]) => { const a = Math.abs(v); return a < c[
 export function welch(a: number[], b: number[]): Teste {
   const va = variancia(a) / a.length, vb = variancia(b) / b.length, d = media(a) - media(b), t = d / Math.sqrt(va + vb), gl = (va + vb) ** 2 / (va ** 2 / (a.length - 1) + vb ** 2 / (b.length - 1));
   const sp = Math.sqrt(((a.length - 1) * variancia(a) + (b.length - 1) * variancia(b)) / (a.length + b.length - 2)), g = (d / sp) * (1 - 3 / (4 * (a.length + b.length) - 9)), e = tDe(0.05, gl) * Math.sqrt(va + vb);
-  return { nome: "Teste t de Welch", estat: "t", valor: t, gl: gl.toFixed(1), p: pT(t, gl), efeito: { nome: "g de Hedges", v: g, leitura: faixa(g, [0.2, 0.5, 0.8]) }, ic: [d - e, d + e], cuidado: Math.min(a.length, b.length) < 15 ? "Menos de 15 valores em um grupo: confira também o Mann-Whitney." : undefined };
+  return { nome: "Teste t de Welch", estat: "t", valor: t, gl: gl.toFixed(1).replace(".", ","), p: pT(t, gl), efeito: { nome: "g de Hedges", v: g, leitura: faixa(g, [0.2, 0.5, 0.8]) }, ic: [d - e, d + e], cuidado: Math.min(a.length, b.length) < 15 ? "Menos de 15 valores em um grupo: confira também o Mann-Whitney." : undefined };
 }
 /** Compara posições, não médias. Aproximação normal com correção de empates e de continuidade. */
 export function mannWhitney(a: number[], b: number[]): Teste {

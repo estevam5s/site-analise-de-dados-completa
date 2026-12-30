@@ -52,7 +52,7 @@ export function Shell({ children, tema: t0, fixo }: { children: React.ReactNode;
       </div>}
       <Ir aberto={ir} fechar={() => setIr(false)} />
       <div className="corpo min-w-0">
-        <header className="nao-imprime sticky top-0 z-20 flex h-16 items-center gap-2 px-3 backdrop-blur-md sm:px-5" style={{ background: "color-mix(in oklch, var(--fundo) 85%, transparent)" }}>
+        <header className="nao-imprime sticky top-0 z-20 flex h-16 items-center gap-2 px-3 backdrop-blur-md sm:px-5" style={{ background: "color-mix(in srgb, var(--fundo) 85%, transparent)" }}>
           <button className="grid size-11 shrink-0 place-items-center rounded-full border border-line bg-white lg:hidden" onClick={() => setCelular(true)} aria-label="Abrir menu"><Menu className="size-5" /></button>
           {D.lista.length > 0 ? <label className="relative flex min-w-0 items-center gap-2 rounded-full border border-line bg-white py-2 pl-4 pr-9 text-[13px]"><span className="size-2 shrink-0 rounded-full bg-ok" /><span className="sr-only">Base em uso</span><select value={D.ativa ?? ""} onChange={(e) => D.usar(e.target.value)} className="min-w-0 max-w-[34vw] cursor-pointer appearance-none truncate bg-transparent font-medium outline-none sm:max-w-[260px]">{D.lista.map((x) => <option key={x.id} value={x.id} className="text-[#111]">{x.nome}</option>)}</select><ChevronDown className="pointer-events-none absolute right-3 size-4 text-muted" aria-hidden /></label> : <p className="truncate text-[13px] text-muted">Nenhuma base aberta</p>}
           {D.base && <p className="hidden shrink-0 font-mono text-[12px] text-muted xl:block">{D.base.n.toLocaleString("pt-BR")} linhas, {D.base.colunas.length} colunas</p>}
