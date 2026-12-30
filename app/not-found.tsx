@@ -1,0 +1,3 @@
+import Link from "next/link"; import { Topo } from "@/components/site/topo"; import { Rodape } from "@/components/site/pecas";
+export const metadata = { title: "Página não encontrada" };
+export default function NaoAchei() { return <div className="site"><Topo /><main className="s-caixa" style={{ background: "var(--areia)" }}><div className="s-dentro lg:px-[4.5vw]"><p className="s-sobre">Erro 404</p><h1 className="s-h1">Valor <em>ausente</em></h1><p className="s-p my-8">Esta página não está na base. O endereço pode ter mudado com o site novo.</p><Link href="/" className="s-btn">Voltar ao início</Link></div></main><Rodape /></div>; }
